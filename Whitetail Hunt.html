@@ -151,14 +151,15 @@
   footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.5;text-align:center}
   .toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(14,26,15,.9);color:#f5f1df;border:1px solid rgba(245,241,223,.25);padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;z-index:6;max-width:94%;overflow:hidden;text-overflow:ellipsis}
   .toast.show{opacity:1}
-  /* ---- touch controls: joystick + FIRE (touch devices only) ---- */
-  .touch-controls{position:absolute;inset:0;z-index:3;pointer-events:none;display:none}
-  body.is-touch .touch-controls{display:block}
-  @media (pointer:coarse){.touch-controls{display:block}}
-  .joystick{position:absolute;left:16px;bottom:16px;width:124px;height:124px;border-radius:50%;background:rgba(14,26,15,.42);border:2px solid rgba(245,241,223,.55);pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+  /* ---- touch control deck: joystick + FIRE in their own bar BELOW the game screen (touch devices only) ---- */
+  .touch-controls{display:none;margin-top:10px;background:#16281a;border:1px solid var(--line);border-radius:14px;padding:12px 18px;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 10px 24px rgba(20,35,20,.18)}
+  body.is-touch .touch-controls{display:flex}
+  @media (pointer:coarse){.touch-controls{display:flex}}
+  .touch-label{font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:rgba(245,241,223,.78);text-align:center;line-height:1.6}
+  .joystick{position:relative;flex:0 0 auto;width:124px;height:124px;border-radius:50%;background:rgba(14,26,15,.42);border:2px solid rgba(245,241,223,.55);touch-action:none;-webkit-user-select:none;user-select:none}
   .joystick-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:rgba(232,163,61,.92);border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.4);transform:translate(-50%,-50%);pointer-events:none}
   .joystick::after{content:"AIM";position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.14em;color:rgba(245,241,223,.85);text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
-  .touch-fire{position:absolute;right:16px;bottom:22px;width:92px;height:92px;min-height:92px;border-radius:50%;border:3px solid rgba(255,255,255,.7);background:rgba(179,64,42,.92);color:#fff;font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:.06em;cursor:pointer;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .touch-fire{position:relative;flex:0 0 auto;width:92px;height:92px;min-height:92px;border-radius:50%;border:3px solid rgba(255,255,255,.7);background:rgba(179,64,42,.92);color:#fff;font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:.06em;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
   .touch-fire:active{transform:scale(.94);background:rgba(210,70,40,.98)}
   /* ---- Get the App / install ---- */
   .appbar{margin-top:12px;background:var(--btn);color:var(--btn-ink);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border:1px solid var(--line)}
@@ -381,18 +382,15 @@
   <div class="frame" id="frame">
     <canvas id="game" width="960" height="540" class="idle" aria-label="Deer hunting game field"></canvas>
     <div class="toast" id="toast"></div>
-    <div class="touch-controls" id="touchControls" aria-label="Touch controls">
-      <div class="joystick" id="joystick" role="application" aria-label="Joystick — move to aim"><div class="joystick-knob" id="joystickKnob"></div></div>
-      <button class="touch-fire" id="btnFireTouch" type="button" aria-label="Fire">FIRE</button>
-    </div>
 
     <div class="overlay" id="ovStart">
       <div class="card">
-        <div class="kicker">Opening Morning · Level 1</div>
+        <div class="kicker">Whitetail Hunt</div>
         <h2>Ready to hunt?</h2>
-        <p>Every level <strong>is</strong> a challenge: a set deer — a certain rack, a doe, a dark or pale coat — that you must harvest a set number of times <strong>within a shot limit</strong>, before the 60-second clock runs out. Pass it to unlock the next level. And check the <strong>Challenges</strong> tab every day — a new <strong>Daily Challenge</strong> unlocks daily, and clearing <strong>every day of the month</strong> wins the expensive Champion's Legend rifle. <strong>Finish a whole week</strong> of Daily Challenges and you also unlock a <strong>special locked level</strong> — a harder one-off hunt with a big coin prize. Deer get faster and spookier every level, shells are limited, and wind pushes your aim.</p>
-        <div class="mini-stats"><span>Mouse or joystick to aim</span><span>Click or tap FIRE to shoot</span><span>R = reload</span><span>Watch the wind</span></div>
-        <div class="btnrow"><button class="btn" id="btnStart">Start the Hunt</button></div>
+        <p>One tap and you're playing. Shoot the deer named in the green <strong>“This Hunt”</strong> bar above the screen — the right rack or coat, the number shown — before the <strong>60-second clock</strong> runs out. That's the whole game; everything else is bonus.</p>
+        <div class="mini-stats"><span>1 · Aim — mouse, or the joystick under the screen</span><span>2 · Shoot — click, or tap FIRE</span><span>3 · R reloads</span></div>
+        <div class="btnrow"><button class="btn" id="btnStart" style="font-size:19px;padding:16px 38px">▶ Start Hunting</button></div>
+        <p style="font-size:13.5px;margin:12px auto 0">No menus to figure out — this button drops you straight into the hunt.</p>
       </div>
     </div>
 
@@ -428,6 +426,12 @@
     </div>
   </div>
 
+  <div class="touch-controls" id="touchControls" aria-label="Touch controls — below the game screen">
+    <div class="joystick" id="joystick" role="application" aria-label="Joystick — move to aim"><div class="joystick-knob" id="joystickKnob"></div></div>
+    <div class="touch-label">Stick aims<br>your scope</div>
+    <button class="touch-fire" id="btnFireTouch" type="button" aria-label="Fire">FIRE</button>
+  </div>
+
   <div class="controls">
     <div class="group">
       <button class="cbtn fire" id="btnFire">&#9679; FIRE</button>
@@ -436,7 +440,7 @@
       <button class="cbtn" id="btnPause">Pause</button>
       <button class="cbtn" id="btnSound">Sound: On</button>
     </div>
-    <div class="hint">Desktop: mouse aims, click shoots, R reloads.<br>Phone: move the joystick to aim, tap FIRE to shoot.</div>
+    <div class="hint">Desktop: mouse aims, click shoots, R reloads.<br>Phone: the joystick bar under the screen aims, the red FIRE button shoots.</div>
   </div>
   <div class="windbar">Wind: <span class="arrow" id="windArrow">&#10148;</span><span id="windText">Calm</span><span style="font-weight:400">— wind drifts your scope and carries your scent. Strong wind = spooky deer.</span></div>
 
@@ -512,11 +516,11 @@
   <!-- CAMP -->
   <section class="view" id="view-camp">
     <h2 class="section">Camp</h2>
-    <p class="section-sub">Home base between hunts. Check what every deer is worth before you head back out — bigger racks pay more points and more coins.</p>
+    <p class="section-sub">Home base between hunts. Check what every deer is worth before you head back out — and remember, every buck is scored on its own rack and body, so no two deer pay exactly the same.</p>
     <section class="panel">
       <h3>Scoring — by the rack</h3>
       <table class="score">
-        <tr><th>Deer</th><th>How to tell</th><th class="pts">Points</th></tr>
+        <tr><th>Deer</th><th>How to tell</th><th class="pts">Base Points</th></tr>
         <tr><td><span class="dot" style="background:#c9a06a"></span>Doe</td><td>No antlers, smaller</td><td class="pts">50</td></tr>
         <tr><td><span class="dot" style="background:#a97c46"></span>Spike Buck</td><td>Two little spikes</td><td class="pts">75</td></tr>
         <tr><td><span class="dot" style="background:#8f6234"></span>6-Point Buck</td><td>Modest rack</td><td class="pts">125</td></tr>
@@ -528,6 +532,7 @@
       </table>
       <div class="ghost-banner"><h3>👻 The Ghost Buck</h3><p>Hunters swear there's a pale buck that walks through fog like he isn't real. He shows up <strong>almost never</strong> — roughly 1 in 200 deer — glows faint white, and vanishes fast. Harvest him for <strong>2,500 points + 1,500 bonus coins</strong>, instant Legend bragging rights, and the top spot story on the family leaderboard. Miss and he may not come back for a long, long time.</p></div>
       <p style="margin-top:12px">Bonuses: grazing deer <strong style="color:var(--ink)">+25%</strong>, headshot <strong style="color:var(--ink)">+50%</strong>, hit streaks build a combo up to <strong style="color:var(--ink)">×3</strong>. A miss resets the combo and spooks everything nearby.</p>
+      <p>On top of the base points above, <strong style="color:var(--ink)">every deer is scored on its rack and its size</strong>: a buck earns <strong style="color:var(--ink)">+5 points for every antler point</strong> (an 8-point rack adds +40, a 10-point rack +50), and a big-bodied deer earns a <strong style="color:var(--ink)">size bonus</strong> on top — a huge-bodied monster can add +80 or more. When you drop one, watch the gold line over the deer: it shows that deer's own rack points and body size. Your Trophy Wall records both for every harvest, so you can prove which 8-pointer was really the bigger deer.</p>
       <p>Best level score: <strong id="bestLine" style="color:var(--amber)">no hunt yet</strong></p>
     </section>
   </section>
@@ -1643,28 +1648,52 @@ function drawDeer(d){
   ctx.save(); ctx.translate(hx-2,hy-7); ctx.rotate(-0.35+Math.sin(d.earTwitch+1.7)*0.08);
   ctx.fillStyle=coat; ctx.beginPath(); ctx.ellipse(0,-7,4.2,9.5,0.25,0,6.29); ctx.fill();
   ctx.fillStyle='#d9b48c'; ctx.beginPath(); ctx.ellipse(0.6,-6.4,2.1,6,0.25,0,6.29); ctx.fill(); ctx.restore();
-  // antlers: curved main beams with uneven, organic tines — two passes for a tapered, woody look
+  // antlers: a real whitetail rack drawn in profile, the way a side-on deer
+  // actually carries it — each beam rises off the skull, bows forward at the
+  // tip, and carries upright tines. The tine count IS the score: brow tine +
+  // upright tines + beam tip = n points per side (spike 1, 6-pt 3, 8-pt 4,
+  // 10-pt 5, monster/ghost 6). Far beam first, darker and smaller, for depth.
   var n=d.type.antlers;
   if(n>0){
-    var beamCol= gold? '#a5761c' : '#c9b18a';
-    var bx0=hx-3, by0=hy-9, spread= 10+n*2.2, tall= 16+n*3.4;
-    function beam(mirror){
-      var sgn=mirror? -1: 1;
+    var mainCol= gold? '#d9a83e' : (d.type.key==='ghost'? '#efece0' : '#c9b18a');
+    var darkCol= gold? '#9a741f' : (d.type.key==='ghost'? '#bdb8a6' : '#8f7a52');
+    var bx0=hx-2, by0=hy-8;
+    function rack(offX, offY, k, main, darkC){
+      var H=(15+n*4.2)*k, lean=(4+n*1.1)*k;
+      function bp(t){ return { x: bx0+offX + (-3*t + lean*1.7*t*t)*k, y: by0+offY - H*t }; }
       ctx.lineCap='round';
-      ctx.strokeStyle= gold? '#8a5f14':'#a68d63'; ctx.lineWidth=4.4;
-      ctx.beginPath(); ctx.moveTo(bx0+sgn*2,by0); ctx.quadraticCurveTo(bx0+sgn*(spread*.4), by0-tall*.6, bx0+sgn*spread, by0-tall); ctx.stroke();
-      ctx.strokeStyle=beamCol; ctx.lineWidth=2.6;
-      ctx.beginPath(); ctx.moveTo(bx0+sgn*2,by0); ctx.quadraticCurveTo(bx0+sgn*(spread*.4), by0-tall*.6, bx0+sgn*spread, by0-tall); ctx.stroke();
-      var tines= n===1? 0 : n+1;
-      for(var ti=0;ti<tines;ti++){ var f=.34+ti*.19, px=bx0+sgn*(2+(spread-2)*f), py=by0-tall*f*.92;
-        ctx.strokeStyle=beamCol; ctx.lineWidth=2.1-ti*.2;
-        ctx.beginPath(); ctx.moveTo(px,py); ctx.quadraticCurveTo(px+sgn*1.5,py-5,px+sgn*3.4,py-8.5-f*3); ctx.stroke(); }
-      if(n===1){ ctx.strokeStyle=beamCol; ctx.lineWidth=2.6; ctx.beginPath(); ctx.moveTo(bx0+sgn*2,by0); ctx.lineTo(bx0+sgn*3,by0-13); ctx.stroke(); }
-      // brow tine
-      ctx.strokeStyle=beamCol; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(bx0+sgn*2.5,by0-3); ctx.lineTo(bx0+sgn*6,by0-8); ctx.stroke();
+      if(n===1){ // spike buck: one clean spike slanting up and slightly back
+        ctx.strokeStyle=darkC; ctx.lineWidth=4.6*k;
+        ctx.beginPath(); ctx.moveTo(bx0+offX,by0+offY); ctx.lineTo(bx0+offX-1*k,by0+offY-15*k); ctx.stroke();
+        ctx.strokeStyle=main; ctx.lineWidth=2.7*k;
+        ctx.beginPath(); ctx.moveTo(bx0+offX,by0+offY); ctx.lineTo(bx0+offX-1*k,by0+offY-15*k); ctx.stroke();
+        return;
+      }
+      // main beam: dark core pass, then a lighter face pass — woody and tapered
+      ctx.strokeStyle=darkC; ctx.lineWidth=5*k;
+      ctx.beginPath(); ctx.moveTo(bp(0).x,bp(0).y);
+      ctx.quadraticCurveTo(bp(.45).x-1, bp(.45).y, bp(.78).x, bp(.78).y);
+      ctx.quadraticCurveTo(bp(.92).x, bp(.92).y, bp(1).x, bp(1).y); ctx.stroke();
+      ctx.strokeStyle=main; ctx.lineWidth=3*k;
+      ctx.beginPath(); ctx.moveTo(bp(0).x,bp(0).y);
+      ctx.quadraticCurveTo(bp(.45).x-1, bp(.45).y, bp(.78).x, bp(.78).y);
+      ctx.quadraticCurveTo(bp(.92).x, bp(.92).y, bp(1).x, bp(1).y); ctx.stroke();
+      // brow tine: short point jutting forward over the eye
+      ctx.strokeStyle=main; ctx.lineWidth=2.2*k;
+      ctx.beginPath(); ctx.moveTo(bx0+offX+1, by0+offY-3*k); ctx.quadraticCurveTo(bx0+offX+5*k, by0+offY-6*k, bx0+offX+7*k, by0+offY-11*k); ctx.stroke();
+      // upright tines along the beam, longest low, shorter toward the tip
+      var nt=n-2;
+      for(var ti=0;ti<nt;ti++){
+        var f= nt===1? .5 : .32 + ti*(.44/(nt-1));
+        var p=bp(f), tl=H*(.40-ti*.045);
+        ctx.strokeStyle=main; ctx.lineWidth=Math.max(1.5,(2.4-ti*.3))*k;
+        ctx.beginPath(); ctx.moveTo(p.x,p.y);
+        ctx.quadraticCurveTo(p.x+2.5*k, p.y-tl*.55, p.x+4.5*k, p.y-tl); ctx.stroke();
+      }
     }
-    beam(false); beam(true);
-    if(gold){ ctx.fillStyle='rgba(255,220,110,.85)'; ctx.beginPath(); ctx.arc(bx0-spread,by0-tall,1.8,0,6.29); ctx.arc(bx0+spread,by0-tall,1.8,0,6.29); ctx.fill(); }
+    rack(-3.5, 1, .9, darkCol, shade(darkCol,-20)); // far beam
+    rack(0, 0, 1, mainCol, darkCol);               // near beam
+    if(gold && n>1){ var tipX=bx0-3+(4+n*1.1)*1.7, tipY=by0-(15+n*4.2); ctx.fillStyle='rgba(255,220,110,.85)'; ctx.beginPath(); ctx.arc(tipX,tipY,1.8,0,6.29); ctx.fill(); }
   }
   ctx.restore();
   if(d.mode==='alert' && !d.dead){ ctx.fillStyle='#e8a33d'; ctx.font='bold 20px Karla,sans-serif'; ctx.textAlign='center'; ctx.fillText('!', z.bx+z.s*56*d.dir, z.by-58*z.s); }
@@ -1900,12 +1929,17 @@ function shoot(x,y){
     if(hit.mode==='graze'||hit.mode==='bed') pts*=1.25;
     if(zone==='head') pts*=1.5;
     pts=Math.round(pts*mult/5)*5;
+    // Bubba's scoring: every deer is ALSO scored on its rack and its body —
+    // +5 per antler point, plus a size bonus for a big-bodied deer
+    var rb=rackBonus(hit), sb=sizeBonus(hit.scale);
+    pts+=rb+sb;
     score+=pts; totalScore+=pts; levelScore+=pts; bag++; totalBag++; levelBag++;
     var pay=Math.round(pts/10); if(passOwned) pay=Math.round(pay*1.25); coins+=pay;
     if(hit.type.key==='ghost'){ coins+=1500; ghostTaken=true; }
     puff(x,y,'#d8c49a',14); puff(hit.x, hit.y-40,'#8a9a5b',8);
     floater(hit.x, hit.y-95, '+'+pts+'  ·  +'+pay+' coins', hit.type.key==='gold'?'#ffd968':'#ffffff');
-    if(combo>=3) floater(hit.x, hit.y-118, 'COMBO ×'+mult.toFixed(2).replace(/\.?0+$/,''), '#e8a33d');
+    if(rb+sb>0) floater(hit.x, hit.y-118, (hit.type.antlers>0? (hit.type.antlers*2)+'-pt rack +'+rb+'  ·  ':'')+sizeLabel(hit.scale)+' body +'+sb, '#ffd968');
+    if(combo>=3) floater(hit.x, hit.y-141, 'COMBO ×'+mult.toFixed(2).replace(/\.?0+$/,''), '#e8a33d');
     if(hit.type.key==='ghost'){ fanfare(); setTimeout(fanfare,350); toast('👻👻 GHOST BUCK DOWN!!! LEGENDARY! +'+pts+' pts +1,500 coins',3400); }
     else if(hit.type.key==='gold'){ fanfare(); toast('THE GOLDEN TROPHY! +'+pts); }
     else if(hit.type.key==='monster'){ fanfare(); toast('MONSTER BUCK DOWN! +'+pts); }
@@ -1925,12 +1959,18 @@ function shoot(x,y){
   updateHUD();
 }
 function deerDisplayName(d){ return ((d.morph&&d.morph.name)? d.morph.name+' ':'')+d.type.name; }
+/* per-deer scoring (Bubba's idea): a buck's score comes from its antler
+   points and its body size, so no two deer of the same type pay the same */
+function sizeLabel(sc){ return sc>=1.2 ? 'Huge' : sc>=1.08 ? 'Big' : sc>=0.96 ? 'Average' : 'Small'; }
+function sizeBonus(sc){ return Math.max(0, Math.round((sc-0.82)*170)); }
+function rackBonus(d){ return d.type.antlers>0 ? d.type.antlers*2*5 : 0; }
+function trophyDetail(d){ return d.type.antlers>0 ? ' · '+(d.type.antlers*2)+'-pt rack, '+sizeLabel(d.scale).toLowerCase()+' body' : ' · '+sizeLabel(d.scale).toLowerCase()+' body'; }
 function addTrophy(d, pts, zone){
-  trophies.push({name:deerDisplayName(d), pts:pts, zone:zone, level:level});
+  trophies.push({name:deerDisplayName(d)+trophyDetail(d), pts:pts, zone:zone, level:level});
   $('trophyEmpty').style.display='none';
   var li=document.createElement('li');
   li.innerHTML='<span></span><span class="pts"></span>';
-  li.firstChild.textContent=deerDisplayName(d)+(zone==='head'?' · headshot':'')+' — Level '+(level+1);
+  li.firstChild.textContent=deerDisplayName(d)+trophyDetail(d)+(zone==='head'?' · headshot':'')+' — Level '+(level+1);
   li.lastChild.textContent='+'+pts;
   var list=$('trophyList'); list.insertBefore(li, list.firstChild);
 }
@@ -1962,10 +2002,13 @@ function frame(ts){
       if(timeLeft<=0){ timeLeft=0; updateHUD(); endLevel(); }
       hudTime.textContent=Math.max(0,Math.ceil(timeLeft));
       hudTime.classList.toggle('red', timeLeft<=10);
-      // touch joystick: move the aim at 9px per frame while the stick is held
+      // touch joystick: move the aim while the stick is held — snappier than before,
+      // with a response curve: gentle near the centre for fine aim, fast at a full push
       if(joyActive){
-        rawAim.x += joyVec.x * 9;
-        rawAim.y += joyVec.y * 9;
+        var jmag=Math.min(1, Math.sqrt(joyVec.x*joyVec.x + joyVec.y*joyVec.y));
+        var jspd=20*(0.35 + 0.65*jmag);
+        rawAim.x += joyVec.x * jspd;
+        rawAim.y += joyVec.y * jspd;
         if(rawAim.x<0) rawAim.x=0; if(rawAim.x>W) rawAim.x=W;
         if(rawAim.y<0) rawAim.y=0; if(rawAim.y>H) rawAim.y=H;
       }
